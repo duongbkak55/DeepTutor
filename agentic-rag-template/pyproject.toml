@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "agentic-rag-template"
+version = "1.0.0"
+description = "Template for RAG + LLM + Agentic AI applications"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.30.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.25.0",
+    "aiohttp>=3.9.0",
+    "tenacity>=8.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+rag = [
+    "llama-index-core>=0.10.0",
+    "llama-index-readers-file>=0.1.0",
+    "pymupdf>=1.23.0",
+]
+search = [
+    "tavily-python>=0.3.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-httpx>=0.22.0",
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+all = ["agentic-rag-template[rag,search,dev]"]
+
+[project.scripts]
+agent-serve = "agent.api.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
